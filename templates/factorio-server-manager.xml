@@ -18,11 +18,17 @@
   <ReadMe>https://raw.githubusercontent.com/Tricade/factorio-server-manager/main/README.md</ReadMe>
   <Icon>https://raw.githubusercontent.com/Tricade/factorio-server-manager/main/icon.png</Icon>
   <ExtraParams>--restart=unless-stopped --stop-timeout=180</ExtraParams>
-  <Date>2026-11-18</Date>
+  <Date>2026-12-16</Date>
   <DonateText>Support Factorio Server Control</DonateText>
   <DonateLink>https://ko-fi.com/tricade</DonateLink>
   <Requires>Persistent manager-data, saves, mods and config paths are required. Internet access to Factorio's official services is required for game-version installation and requested Mod Portal operations; the manager has no built-in telemetry. Keep its HTTP Web UI on a trusted LAN/VPN or behind an HTTPS reverse proxy. Split-mount recreation needs download access to restore the recorded exact game version. The image supports linux/amd64.</Requires>
   <Changes><![CDATA[
+### 0.21.2 (2026-12-16)
+- Update the manager to Go 1.26.12 for HTTP and multipart upload security fixes.
+- Refresh the Ubuntu runtime, frontend libraries and build tools.
+- Fix CSS minification with the updated dependency set.
+- No migration required. Keep your existing mounts, profiles, saves and Factorio version.
+
 ### 0.21.1 (2026-11-18)
 - Fix the Go HTTP/1 request-body-limit race (CVE-2026-97054) by rebuilding with Go 1.26.11.
 - Keep the Node security update in the build stage; refresh frontend and backend dependencies.

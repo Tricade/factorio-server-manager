@@ -123,6 +123,9 @@ test("viewer pages do not expose mutations or the admin console", async ({page})
     await expect(page.getByRole("button", {name: "Delete demo.zip"})).toHaveCount(0);
     await page.goto("/console");
     await expect(page.getByRole("heading", {level: 1, name: "Overview"})).toBeVisible();
+    // Let the redirected overview finish loading before WebKit unloads the page.
+    await expect(page.getByRole("heading", {level: 2, name: "demo.zip"})).toBeVisible();
+    await expect(page.getByText("No playtime snapshot yet.", {exact: false})).toBeVisible();
     await page.goto("/user-management");
     await expect(page.getByRole("heading", {level: 1, name: "Account & access"})).toBeVisible();
     await expect(page.getByRole("heading", {name: "Create user"})).toHaveCount(0);

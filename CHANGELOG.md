@@ -5,6 +5,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.21.2] - 2026-12-16
+
+### Security
+- Rebuild the manager with [Go 1.26.12](https://go.dev/doc/devel/release#go1.26.12). The fixes cover HTTP and multipart parsing, memory retention during uploads, proxy connection reuse, IDNA processing and HTTP trailers.
+- Update the frontend builder to Node 24.24.0, patch cross-spawn, Terser and nested semver packages, and remove the affected css-what dependency through cssnano 10. These are build tools, not services running in the manager container.
+
+### Fixed
+- Keep JavaScript-only options out of CSS minification so the production bundle builds with cssnano 10.
+- Wait for the redirected viewer dashboard to load saves and player data before navigating away in browser tests.
+- Make the file-lock retry test independent of host timing and check that readers and writers block until the lock is released.
+
+### Changed
+- Refresh the pinned Ubuntu runtime, Go libraries, React Router, Axios, React Hook Form, Webpack, Babel, PostCSS, Playwright and CI actions. No changes to the API, stored data or Factorio versions.
+
 ## [0.21.1] - 2026-11-18
 
 ### Security

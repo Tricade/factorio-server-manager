@@ -175,7 +175,8 @@ module.exports = (env, argv) => {
                 new TerserPlugin({
                     ...minifierOptions,
                     test: /\.css(\?.*)?$/i,
-                    minify: TerserPlugin.cssnanoMinify,
+                    // Webpack injects JS-only ecma/module options, which cssnano 10 rejects.
+                    minify: (input, sourceMap) => TerserPlugin.cssnanoMinify(input, sourceMap, {}),
                     extractComments: false
                 }),
                 new TerserPlugin(minifierOptions)
