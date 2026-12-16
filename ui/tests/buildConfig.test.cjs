@@ -8,13 +8,22 @@ test("production minifies both stylesheet and JavaScript assets", () => {
     assert.equal(config.optimization.minimize, true);
     const [css, js] = config.optimization.minimizer;
     assert.ok(css instanceof TerserPlugin);
-    assert.equal(css.options.minimizer.implementation, TerserPlugin.cssnanoMinify);
     assert.ok(css.options.test.test("style.css"));
     assert.ok(!css.options.test.test("bundle.js"));
     assert.ok(js instanceof TerserPlugin);
     assert.equal(js.options.minimizer.implementation, TerserPlugin.terserMinify);
     assert.ok(js.options.test.test("bundle.js"));
     assert.equal(config.devtool, false);
+});
+
+test("the production CSS minimizer accepts Webpack's injected JavaScript options", async () => {
+    const [css] = configure({}, {mode: "production"}).optimization.minimizer;
+    const result = await css.options.minimizer.implementation(
+        {"style.css": ".badge { margin: 0px 0px 0px 0px; }"},
+        undefined,
+        {ecma: 2020, module: false}
+    );
+    assert.equal(result.code, ".badge{margin:0}");
 });
 
 test("production does not serialize minifier options for worker processes", () => {

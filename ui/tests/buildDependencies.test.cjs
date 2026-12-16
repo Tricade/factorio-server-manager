@@ -25,15 +25,22 @@ test("build URI parsing does not turn encoded schemes into trusted schemes", () 
     assert.equal(uri.normalize("HTTPS://EXAMPLE.INVALID:443/"), "https://example.invalid/");
 });
 
-test("all URI and serialization build dependencies include the security patches", () => {
+test("locked build tools include the security patches, including nested copies", () => {
     const lock = require("../../package-lock.json");
     const semver = require("semver");
-    for (const [name, minimum] of [["fast-uri", "3.1.9"], ["serialize-javascript", "7.1.3"]]) {
-        const copies = Object.entries(lock.packages).filter(([path]) => path.endsWith(`node_modules/${name}`));
-        if (name === "fast-uri") assert.ok(copies.length > 0, name);
-        for (const [path, metadata] of copies) {
-            assert.ok(semver.gte(metadata.version, minimum), `${path}: ${metadata.version}`);
-        }
+    const patched = {
+        "fast-uri": ">=3.1.9",
+        "serialize-javascript": ">=7.1.3",
+        "cross-spawn": ">=7.1.1",
+        "terser": ">=5.51.3",
+        "css-what": ">=8.1.0",
+        "semver": "^5.7.3 || ^6.3.2 || >=7.8.6"
+    };
+    assert.ok(lock.packages["node_modules/fast-uri"]);
+    for (const [path, {version}] of Object.entries(lock.packages)) {
+        const name = path.split("node_modules/").at(-1);
+        if (!Object.hasOwn(patched, name)) continue;
+        assert.ok(semver.satisfies(version, patched[name]), `${path}: ${version}`);
     }
 });
 
