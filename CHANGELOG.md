@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Fixed
 - Keep JavaScript-only options out of CSS minification so the production bundle builds with cssnano 10.
 - Wait for the redirected viewer dashboard to load saves and player data before navigating away in browser tests.
+- Make the file-lock retry test independent of host timing and check that readers and writers block until the lock is released.
 
 ### Changed
 - Refresh the pinned Ubuntu runtime, Go libraries, React Router, Axios, React Hook Form, Webpack, Babel, PostCSS, Playwright and CI actions. No changes to the API, stored data or Factorio versions.

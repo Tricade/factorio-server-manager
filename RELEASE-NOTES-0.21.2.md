@@ -16,6 +16,7 @@
 
 - Prevent JavaScript-only options from reaching cssnano 10 and breaking production builds.
 - Wait for save and player data in the viewer browser test so that navigating away does not interrupt the redirected dashboard's requests.
+- Test file-lock retries against a controlled clock, keeping the actual file-lock behavior unchanged.
 
 ## Security and privacy
 

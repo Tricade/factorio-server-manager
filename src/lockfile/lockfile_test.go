@@ -6,6 +6,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/stretchr/testify/require"
@@ -94,17 +95,25 @@ func TestBlockingLockHelpersRetryContention(t *testing.T) {
 			path := filepath.Join(t.TempDir(), "save.zip")
 			require.NoError(t, lock.Lock(path))
 
-			result := make(chan error, 1)
-			go func() { result <- test.waiter(lock, path) }()
-			time.Sleep(25 * time.Millisecond)
-			require.NoError(t, lock.Unlock(path))
-
-			select {
-			case err := <-result:
-				require.NoError(t, err)
-			case <-time.After(3 * time.Second):
-				t.Fatal("lock waiter did not retry after contention was released")
-			}
+			synctest.Test(t, func(t *testing.T) {
+				result := make(chan error, 1)
+				go func() { result <- test.waiter(lock, path) }()
+				// Observe the first blocked attempt before releasing the lock.
+				// The retry delay and deadline use virtual time, not host load.
+				synctest.Wait()
+				select {
+				case err := <-result:
+					t.Fatalf("waiter returned before the lock was released: %v", err)
+				default:
+				}
+				require.NoError(t, lock.Unlock(path))
+				select {
+				case err := <-result:
+					require.NoError(t, err)
+				case <-time.After(3 * time.Second):
+					t.Fatal("lock waiter did not retry after contention was released")
+				}
+			})
 			if test.name == "writer" {
 				require.NoError(t, lock.Unlock(path))
 			} else {
