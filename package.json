@@ -33,11 +33,11 @@
     "postcss-selector-parser": "^7.1.6"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.17",
-    "@babel/preset-env": "^7.29.17",
+    "@babel/core": "^7.29.20",
+    "@babel/preset-env": "^7.29.20",
     "@babel/preset-react": "^7.29.17",
     "@fortawesome/react-fontawesome": "^3.5.0",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "babel-loader": "^9.2.1",
     "cross-env": "^7.0.3",
@@ -50,11 +50,11 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-test-renderer": "18.3.1",
-    "react-router": "7.18.7",
-    "react-router-dom": "7.18.7",
+    "react-router": "7.18.8",
+    "react-router-dom": "7.18.8",
     "tailwindcss": "^4.3.3",
     "terser-webpack-plugin": "^5.6.1",
-    "webpack": "^5.113.0",
+    "webpack": "^5.114.0",
     "webpack-cli": "^5.1.4"
   },
   "dependencies": {
