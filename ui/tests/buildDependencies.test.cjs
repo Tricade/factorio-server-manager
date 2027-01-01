@@ -34,6 +34,7 @@ test("locked build tools include the security patches, including nested copies",
         "cross-spawn": ">=7.1.1",
         "terser": ">=5.51.3",
         "css-what": ">=8.1.0",
+        "js-yaml": ">=4.3.3",
         "semver": "^5.7.3 || ^6.3.2 || >=7.8.6"
     };
     assert.ok(lock.packages["node_modules/fast-uri"]);
@@ -60,7 +61,7 @@ test("all selector-parser build dependencies include the CPU-exhaustion fix", ()
         .filter(([path]) => path.endsWith("node_modules/postcss-selector-parser"));
     assert.ok(parsers.length > 0);
     for (const [path, metadata] of parsers) {
-        assert.ok(semver.gte(metadata.version, "7.1.6"), `${path}: ${metadata.version}`);
+        assert.ok(semver.gte(metadata.version, "7.1.8"), `${path}: ${metadata.version}`);
     }
 });
 
