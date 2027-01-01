@@ -5,6 +5,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.21.3] - 2027-01-01
+
+### Security
+- Update [js-yaml to 4.3.3](https://github.com/advisories/GHSA-2xrw-5p2q-h55j) and [postcss-selector-parser to 7.2.1](https://github.com/advisories/GHSA-67xj-gfww-g738) to prevent excessive CPU or memory use while building the UI. Neither parser handles player data or uploads in the running manager.
+- Check all locked copies of both parsers in the regression suite, including nested dependencies.
+
+### Changed
+- Refresh the Ubuntu 24.04 runtime image and the Node 24 and Go 1.26.12 build images. Use the same Go image for mounted-directory tests and production builds.
+- Update Go's `x/crypto` library to 0.62.0, Axios to 1.23.0, React Router to 7.18.8 and React Hook Form to 7.94.0, plus Webpack, Babel, cssnano and Playwright. No changes to the API, Factorio version selection or data layout.
+
 ## [0.21.2] - 2026-12-16
 
 ### Security
